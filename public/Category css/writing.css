@@ -47,10 +47,13 @@ body {
     min-height: 100vh;
 }
 
+/* .container should only be used for main content, not for nav bar. */
 .container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
 }
 
 /* Navigation styles */
@@ -74,6 +77,11 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
 }
 
 .logo {
@@ -216,6 +224,12 @@ h1 {
     
     /* this is for text gradient*/
    /* background-image: linear-gradient(43deg, #4158D0 29%, #c850C0 46%, #c09442 100%); */
+    main.container {
+        margin-left: 200px; /* For vertical nav */
+        max-width: calc(100vw - 200px);
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
    /* -webkit-background-clip: text; */
    color: white;
 
@@ -246,62 +260,58 @@ h1 {
     width: 100%;
     /* margin: 0 auto 2rem; */
 
-     margin: -20px auto 1rem; /*Move up 20px, auto for left/right, 2rem bottom */
-}
-
-.search-icon {
-    position: absolute;
-    left: 0.75rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #666;
-    
-    
-}
-
-#searchInput {
-    width: 100%;
-    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
-    border: 1px solid #ccc;
-    border-radius: 25px;
-    font-size: 1rem;
-    background-color: rgb(235, 228, 228);
-}
-
-
+@media (min-width: 1200px) {
+    main.container {
+        max-width: 1400px;
+        margin-left: 220px;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+    }
+    .vertical-nav {
+        width: 220px;
+    }
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
 /* Not found message styles */
 .not-found-message {
-    text-align: center;
-    color: white;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 1rem;
-    border-radius: 8px;
-    margin-top: 4rem;
-    width: 80%; /* Increase width to 80% or your desired value */
-    margin-left: auto; /* Centering */
-    margin-right: auto; /* Centering */
+@media (min-width: 1800px) {
+    main.container {
+        max-width: 1700px;
+        margin-left: 260px;
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+    .vertical-nav {
+        width: 260px;
+    }
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    }
 }
 
-
-
-
-
-/* Grid layout for cards */
-.grid {
-    /* margin-top: 100px; */
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
+/* Filter container responsive fix */
+.filter-container {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 200px;
+    min-width: 140px;
+    max-width: 250px;
+    margin: 0;
+    text-align: right;
+    box-sizing: border-box;
 /* Card styles */
 .card {
     /* this is border */
-    /* border: 1px solid #ccc; */
-    border: 1px solid hsla(0, 0%, 100%, .12);
-    border-radius: 15px;
-    padding: 1rem;
-    display: flex;
+@media (max-width: 900px) {
+    .filter-container {
+        position: static;
+        width: 100%;
+        margin-top: 1rem;
+        max-width: 100%;
+        text-align: center;
+    }
     flex-direction: column;
     position: relative;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
